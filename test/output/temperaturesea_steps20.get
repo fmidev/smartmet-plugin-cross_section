@@ -65,7 +65,7 @@
        [
          { "attributes": {"class": "SeaTemperature_m1" }, "value": -1, "path": ""
          },
-         { "attributes": {"class": "SeaTemperature_0" }, "path": ""
+         { "attributes": {"class": "SeaTemperature_0" }, "value": 0, "path": ""
          },
          { "attributes": {"class": "SeaTemperature_1" }, "value": 1, "path": ""
          },

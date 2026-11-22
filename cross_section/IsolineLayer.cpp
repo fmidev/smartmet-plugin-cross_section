@@ -318,8 +318,8 @@ void IsolineLayer::generate_qEngine(CTPP::CDT& theGlobals, State& theState)
       const Isoline& isoline = isolines[i];
 
       CTPP::CDT hash(CTPP::CDT::HASH_VAL);
-      if (isoline.value != 0)
-        hash["value"] = isoline.value;
+      // Zero is an isovalue like any other
+      hash["value"] = isoline.value;
       if (geom != nullptr && geom->IsEmpty() == 0)
         hash["path"] = Fmi::OGR::exportToSvg(*geom, Fmi::Box::identity(), 1);
       else
