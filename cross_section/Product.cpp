@@ -2,6 +2,7 @@
 #include "Query.h"
 #include "State.h"
 #include <ctpp2/CDT.hpp>
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <algorithm>
 #include <cmath>
@@ -124,6 +125,7 @@ void Product::generate(CTPP::CDT& theGlobals,
 
     for (const auto& time : theTimes)
     {
+      Fmi::check_cancelled();
       theState.time(time);
       layers.generate(theGlobals, theState);
     }

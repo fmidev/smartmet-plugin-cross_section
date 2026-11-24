@@ -19,6 +19,7 @@
 #include <engines/querydata/Q.h>
 #include <json/json.h>
 #include <macgyver/AnsiEscapeCodes.h>
+#include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/TemplateFormatter.h>
@@ -404,6 +405,7 @@ void Plugin::requestHandler(SmartMet::Spine::Reactor &theReactor,
 
     catch (...)
     {
+      Fmi::rethrow_if_cancelled();
       Fmi::Exception exception(BCP, "Request processing exception!", nullptr);
       exception.addParameter("URI", theRequest.getURI());
       exception.addParameter("ClientIP", theRequest.getClientIP());

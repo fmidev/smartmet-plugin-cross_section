@@ -1,6 +1,7 @@
 #include "Layers.h"
 #include "Layer.h"
 #include "LayerFactory.h"
+#include <macgyver/Cancellation.h>
 #include <macgyver/Exception.h>
 #include <string>
 
@@ -48,6 +49,7 @@ void Layers::generate(CTPP::CDT& theGlobals, State& theState)
   {
     for (auto& layer : layers)
     {
+      Fmi::check_cancelled();
       layer->generate(theGlobals, theState);
     }
   }
