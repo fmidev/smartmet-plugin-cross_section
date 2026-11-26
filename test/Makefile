@@ -23,7 +23,7 @@ LIBS += $(PREFIX_LDFLAGS) \
 all: $(PROG)
 
 clean:
-	rm -f $(PROG) *~
+	rm -f $(PROG) ProductCacheTest *~
 
 TEST_DB_DIR := $(shell pwd)/tmp-geonames-db
 
@@ -39,10 +39,15 @@ endif
 
 TESTER_PARAM := --handler=/csection --reactor-config=cnf/reactor.conf -e tmp/
 
-test: $(TEST_PREPARE_TARGETS)
+test: $(TEST_PREPARE_TARGETS) ProductCacheTest
 	@rm -f failures/*
 	@echo Running tests:
-	ok=true; $(TEST_RUNNER) smartmet-plugin-test $(TESTER_PARAM) || ok=false; $(MAKE) $(TEST_FINISH_TARGETS); $$ok
+	ok=true; $(TEST_RUNNER) smartmet-plugin-test $(TESTER_PARAM) || ok=false; \
+	$(TEST_RUNNER) ./ProductCacheTest || ok=false; \
+	$(MAKE) $(TEST_FINISH_TARGETS); $$ok
+
+ProductCacheTest: ProductCacheTest.cpp
+	$(CXX) $(CFLAGS) $(INCLUDES) -o $@ $< $(LIBS)
 
 cnf/geonames.conf: cnf/geonames.conf.in .dummy
 	$(GEONAMES_HOST_EDIT) $< >$@

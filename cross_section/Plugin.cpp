@@ -22,6 +22,7 @@
 #include <macgyver/Cancellation.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
+#include <macgyver/FileSystem.h>
 #include <macgyver/TemplateFormatter.h>
 #include <macgyver/TimeFormatter.h>
 #include <macgyver/TimeZones.h>
@@ -255,15 +256,23 @@ Product Plugin::getProduct(const std::string &theCustomer,
 
     std::string cache_name = theCustomer + "/" + theName;
 
-    // TODO: Should check file modification time too
-
-    // Try the cache first
+    // Try the cache first, unless one of the files of the product has changed
     {
       SmartMet::Spine::ReadLock lock(itsProductCacheMutex);
       auto tmp = itsProductCache.find(cache_name);
       if (tmp != itsProductCache.end())
-        return tmp->second;
+      {
+        bool changed = false;
+        for (const auto &file : tmp->second.files)
+          changed = changed || (Fmi::last_write_time_or(file.first, -1) != file.second);
+        if (!changed)
+        {
+          ++itsProductCacheHits;
+          return tmp->second.product;
+        }
+      }
     }
+    ++itsProductCacheMisses;
 
     // Establish the path to the JSON file.
 
@@ -271,7 +280,11 @@ Product Plugin::getProduct(const std::string &theCustomer,
 
     std::string product_path = customer_root + "/products/" + theName + ".json";
 
-    // Read the JSON
+    // Read the JSON, taking the modification times before reading so that an
+    // edit made meanwhile is noticed by the next request
+
+    std::map<std::string, std::time_t> files;
+    files[product_path] = Fmi::last_write_time_or(product_path, -1);
 
     Json::Value json;
     Json::Reader reader;
@@ -286,7 +299,7 @@ Product Plugin::getProduct(const std::string &theCustomer,
 
     std::string layers_root = customer_root + "/layers/";
 
-    JSON::expand(json, itsConfig.rootDirectory(), layers_root, itsFileCache);
+    JSON::expand(json, itsConfig.rootDirectory(), layers_root, itsFileCache, &files);
 
     // Expand paths
 
@@ -305,7 +318,8 @@ Product Plugin::getProduct(const std::string &theCustomer,
     // Cache the result and return it
     {
       SmartMet::Spine::WriteLock lock(itsProductCacheMutex);
-      itsProductCache.insert(std::make_pair(theName, product));
+      itsProductCache[cache_name] = CachedProduct{product, std::move(files)};
+      ++itsProductCacheInserts;
     }
 
     return product;
@@ -347,6 +361,31 @@ const Config &Plugin::getConfig() const
 {
   return itsConfig;
 }
+
+// ----------------------------------------------------------------------
+/*!
+ * \brief Cache statistics
+ */
+// ----------------------------------------------------------------------
+
+Fmi::Cache::CacheStatistics Plugin::getCacheStats() const
+{
+  std::size_t size = 0;
+  {
+    SmartMet::Spine::ReadLock lock(itsProductCacheMutex);
+    size = itsProductCache.size();
+  }
+
+  Fmi::Cache::CacheStatistics ret;
+  ret["CrossSection::product_cache"] = Fmi::Cache::CacheStats(itsProductCacheStartTime,
+                                                              0,
+                                                              size,
+                                                              itsProductCacheInserts,
+                                                              itsProductCacheHits,
+                                                              itsProductCacheMisses);
+  return ret;
+}
+
 // ----------------------------------------------------------------------
 /*!
  * \brief Main content handler

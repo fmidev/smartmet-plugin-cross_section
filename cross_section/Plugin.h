@@ -10,8 +10,12 @@
 #include "FileCache.h"
 #include "Product.h"
 #include "TemplateFactory.h"
+#include <macgyver/CacheStats.h>
+#include <macgyver/DateTime.h>
 #include <spine/SmartMetPlugin.h>
 #include <spine/Thread.h>
+#include <atomic>
+#include <ctime>
 #include <map>
 #include <memory>
 #include <string>
@@ -69,6 +73,7 @@ class Plugin : public SmartMetPlugin
   // Plugin specific public API:
 
   const Config& getConfig() const;
+  Fmi::Cache::CacheStatistics getCacheStats() const override;
   SharedFormatter getTemplate(const std::string& theName) const;
   Product getProduct(const std::string& theCustomer,
                      const std::string& theName,
@@ -99,10 +104,20 @@ class Plugin : public SmartMetPlugin
   // Cache templates
   TemplateFactory itsTemplateFactory;
 
-  // Cache products
-  using ProductCache = std::map<std::string, Product>;
+  // Cache products by customer and name, along with the modification times of
+  // the files they were read from: an edited file makes the product be read again
+  struct CachedProduct
+  {
+    Product product;
+    std::map<std::string, std::time_t> files;
+  };
+  using ProductCache = std::map<std::string, CachedProduct>;
   mutable SmartMet::Spine::MutexType itsProductCacheMutex;
   mutable ProductCache itsProductCache;
+  const Fmi::DateTime itsProductCacheStartTime = Fmi::MicrosecClock::universal_time();
+  mutable std::atomic<std::size_t> itsProductCacheInserts{0};
+  mutable std::atomic<std::size_t> itsProductCacheHits{0};
+  mutable std::atomic<std::size_t> itsProductCacheMisses{0};
 
   // Cache files
   mutable FileCache itsFileCache;

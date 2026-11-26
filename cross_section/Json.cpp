@@ -3,6 +3,7 @@
 #include <boost/algorithm/string/predicate.hpp>
 #include <json/reader.h>
 #include <macgyver/Exception.h>
+#include <macgyver/FileSystem.h>
 #include <filesystem>
 #include <vector>
 
@@ -94,7 +95,8 @@ void deref(Json::Value& theJson, Json::Value& theRoot)
 void JSON::expand(Json::Value& theJson,
                   const std::string& theRootPath,
                   const std::string& thePath,
-                  const FileCache& theFileCache)
+                  const FileCache& theFileCache,
+                  std::map<std::string, std::time_t>* theFiles)
 {
   try
   {
@@ -109,6 +111,10 @@ void JSON::expand(Json::Value& theJson,
         else
           json_file = theRootPath + "/" + tmp.substr(6, std::string::npos);
 
+        // Taken before reading, so that an edit made meanwhile is noticed later
+        if (theFiles != nullptr)
+          (*theFiles)[json_file] = Fmi::last_write_time_or(json_file, -1);
+
         Json::Reader reader;
         std::string json_text = theFileCache.get(json_file);
         // parse directly over old contents
@@ -117,7 +123,7 @@ void JSON::expand(Json::Value& theJson,
           throw Fmi::Exception(
               BCP, "Failed to parse '" + json_file + "': " + reader.getFormattedErrorMessages());
         // TODO(mheiskan): should we prevent infinite recursion?
-        expand(theJson, theRootPath, thePath, theFileCache);
+        expand(theJson, theRootPath, thePath, theFileCache, theFiles);
       }
     }
 
@@ -125,14 +131,14 @@ void JSON::expand(Json::Value& theJson,
     else if (theJson.isArray())
     {
       for (auto& json : theJson)
-        expand(json, theRootPath, thePath, theFileCache);
+        expand(json, theRootPath, thePath, theFileCache, theFiles);
     }
     // Seek deeper in objects
     else if (theJson.isObject())
     {
       const auto members = theJson.getMemberNames();
       for (const auto& name : members)
-        expand(theJson[name], theRootPath, thePath, theFileCache);
+        expand(theJson[name], theRootPath, thePath, theFileCache, theFiles);
     }
   }
   catch (...)
