@@ -60,6 +60,12 @@ Obsoletes: smartmet-brainstorm-csection-debuginfo < 16.11.1
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
 #TestRequires: smartmet-library-newbase-devel >= 26.12.3
+#TestRequires: smartmet-library-spine-devel >= 26.12.3
+#TestRequires: smartmet-library-macgyver-devel >= 26.12.3
+#TestRequires: %{smartmet_boost}-devel
+#TestRequires: jsoncpp-devel >= 1.8.4
+#TestRequires: gcc-c++
+#TestRequires: make
 #TestRequires: smartmet-engine-contour >= 26.12.3-2
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
 #TestRequires: smartmet-engine-grid >= 26.12.3
