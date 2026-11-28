@@ -7,6 +7,7 @@
 #pragma once
 
 #include <libconfig.h++>
+#include <cstddef>
 #include <string>
 
 namespace SmartMet
@@ -30,6 +31,7 @@ class Config
   const std::string& defaultTemplate() const;
   const std::string& defaultCustomer() const;
   const std::string& defaultTimeZone() const;
+  std::size_t maxTimes() const;  // 0 = unlimited
 
   const std::string& templateDirectory() const;
   const std::string& rootDirectory() const;
@@ -40,6 +42,7 @@ class Config
   std::string itsDefaultTemplate;
   std::string itsDefaultCustomer;
   std::string itsDefaultTimeZone;
+  std::size_t itsMaxTimes = 100;
 
   std::string itsTemplateDirectory;
   std::string itsRootDirectory;

@@ -165,7 +165,12 @@ std::string Plugin::query(const SmartMet::Spine::Reactor& /* theReactor */,
       toptions.setDataTimes(state.producer()->validTimes(), state.producer()->isClimatology());
 
     auto tz = itsGeoEngine->getTimeZones().time_zone_from_string(q.timezone);
-    auto times = TimeSeries::TimeSeriesGenerator::generate(toptions, tz);
+    const auto maxtimes = itsConfig.maxTimes();
+    auto times = TimeSeries::TimeSeriesGenerator::generate(toptions, tz, maxtimes);
+    if (maxtimes > 0 && times.size() > maxtimes)
+      throw Fmi::Exception(BCP,
+                           "Too many time steps (" + std::to_string(times.size()) +
+                               "), the maximum is " + std::to_string(maxtimes));
 
     // Product JSON
 

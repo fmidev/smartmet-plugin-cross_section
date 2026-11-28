@@ -157,6 +157,9 @@ extensions):
 - **`templatedir`** — directory for compiled CTPP2 templates.
 - **`customer`** — default customer name (default `fmi`).
 - **`timezone`** — default timezone (default `UTC`).
+- **`maxtimes`** — maximum number of time steps in a request (default
+  100, 0 disables the limit). Each time step is a cross-section of its
+  own, requests for more are refused with an error.
 - **Standard SmartMet config extensions** — `@include`, `@ifdef`,
   `$(VAR)`, `%(DIR)`.
 

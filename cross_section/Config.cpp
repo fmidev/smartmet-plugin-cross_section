@@ -52,6 +52,11 @@ Config::Config(const string& configfile)
       itsConfig.lookupValue("templatedir", itsTemplateDirectory);
       itsConfig.lookupValue("customer", itsDefaultCustomer);
       itsConfig.lookupValue("timezone", itsDefaultTimeZone);
+
+      // Each time step is a cross-section of its own: refuse requests for more of them
+      unsigned int maxtimes = itsMaxTimes;
+      itsConfig.lookupValue("maxtimes", maxtimes);
+      itsMaxTimes = maxtimes;
     }
   }
   catch (...)
@@ -81,6 +86,10 @@ const std::string& Config::defaultCustomer() const
 const std::string& Config::defaultTimeZone() const
 {
   return itsDefaultTimeZone;
+}
+std::size_t Config::maxTimes() const
+{
+  return itsMaxTimes;
 }
 const std::string& Config::templateDirectory() const
 {
