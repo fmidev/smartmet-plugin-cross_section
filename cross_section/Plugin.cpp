@@ -136,6 +136,8 @@ std::string Plugin::query(const SmartMet::Spine::Reactor& /* theReactor */,
 
     q.timezone = SmartMet::Spine::optional_string(theRequest.getParameter("timezone"),
                                                   itsConfig.defaultTimeZone());
+    if (!boost::iequals(q.timezone, "utc") && !itsGeoEngine->getTimeZones().is_region(q.timezone))
+      throw Fmi::Exception(BCP, "Unknown time zone '" + q.timezone + "'");
 
     // We require exactly two locations
 
