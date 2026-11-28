@@ -24,6 +24,7 @@ all: $(PROG)
 
 clean:
 	rm -f $(PROG) ProductCacheTest *~
+	-$(MAKE) -C grid clean
 
 TEST_DB_DIR := $(shell pwd)/tmp-geonames-db
 
@@ -44,6 +45,11 @@ test: $(TEST_PREPARE_TARGETS) ProductCacheTest
 	@echo Running tests:
 	ok=true; $(TEST_RUNNER) smartmet-plugin-test $(TESTER_PARAM) || ok=false; \
 	$(TEST_RUNNER) ./ProductCacheTest || ok=false; \
+	$(MAKE) -C grid test || ok=false; \
+	$(MAKE) $(TEST_FINISH_TARGETS); $$ok
+
+test-grid: $(TEST_PREPARE_TARGETS)
+	ok=true; $(MAKE) -C grid test || ok=false; \
 	$(MAKE) $(TEST_FINISH_TARGETS); $$ok
 
 ProductCacheTest: ProductCacheTest.cpp

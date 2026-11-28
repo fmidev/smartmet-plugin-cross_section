@@ -1,0 +1,10 @@
+{
+    "layers": [
+	{
+	    "layer_type": "isoband",
+	    "parameter": "T-K",
+	    "zparameter": "P-PA",
+	    "isobands": [ { "lolimit": 270, "hilimit": 275 }, { "lolimit": 275, "hilimit": 280 } ]
+	}
+    ]
+}

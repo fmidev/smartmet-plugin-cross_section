@@ -179,7 +179,10 @@ void IsobandLayer::generate_gridEngine(CTPP::CDT& theGlobals, State& theState)
         get_height_parameter_details(gridEngine, *theState.query().zproducer, *zparameter);
 
     auto grid = get_vertical_grid(gridEngine, theState, parameterDetails, zParameterDetails, raw);
-    const std::string& utcTime = grid.utcTime;
+
+    // The layers are keyed by the time in the request time zone as with querydata
+    std::unique_ptr<Fmi::TimeFormatter> timeformatter(Fmi::TimeFormatter::create("iso"));
+    const std::string timekey = timeformatter->format(theState.time());
 
     std::vector<float> contourLowValues;
     std::vector<float> contourHighValues;
@@ -228,7 +231,7 @@ void IsobandLayer::generate_gridEngine(CTPP::CDT& theGlobals, State& theState)
 
         CTPP::CDT hash = make_isoband_hash(theGlobals, theState, isoband, geomPtr);
 
-        theGlobals["layers"][utcTime]["isobands"][*parameter].PushBack(hash);
+        theGlobals["layers"][timekey]["isobands"][*parameter].PushBack(hash);
 
         c++;
       }
