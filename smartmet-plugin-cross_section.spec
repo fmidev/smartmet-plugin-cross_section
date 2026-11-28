@@ -66,6 +66,9 @@ Obsoletes: smartmet-brainstorm-csection-debuginfo < 16.11.1
 #TestRequires: jsoncpp-devel >= 1.8.4
 #TestRequires: gcc-c++
 #TestRequires: make
+#TestRequires: valkey
+#TestRequires: smartmet-library-grid-files-test >= 26.12.3
+#TestRequires: smartmet-library-grid-content >= 26.12.3
 #TestRequires: smartmet-engine-contour >= 26.12.3-2
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
 #TestRequires: smartmet-engine-grid >= 26.12.3
