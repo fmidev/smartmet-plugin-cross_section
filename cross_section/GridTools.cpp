@@ -182,13 +182,13 @@ VerticalGrid get_vertical_grid(const Engine::Grid::Engine& theGridEngine,
     valueProducerName = mapping.mProducerName;
     valueParameter = mapping.mParameterName;
     geometryId = mapping.mGeometryId;
-    if (theRawFlag)
-      areaInterpolationMethod = T::AreaInterpolationMethod::Linear;
-    else
-      areaInterpolationMethod = mapping.mAreaInterpolationMethod;
-
+    areaInterpolationMethod = mapping.mAreaInterpolationMethod;
     timeInterpolationMethod = mapping.mTimeInterpolationMethod;
   }
+
+  // .raw means the nearest grid point as in the timeseries plugin
+  if (theRawFlag)
+    areaInterpolationMethod = T::AreaInterpolationMethod::Nearest;
 
   if (!theZParameterDetails[0].mMappings.empty())
   {

@@ -1,0 +1,2 @@
+GET /csection?customer=test&product=temperature_grid_raw&producer=meps_ml&source=grid&starttime=202610150000&timezone=UTC&timesteps=1&steps=5&lonlats=24.5,60.0,25.5,60.3 HTTP/1.0
+
