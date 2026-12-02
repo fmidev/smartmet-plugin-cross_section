@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-cross_section
 Summary: SmartMet Cross-Section plugin
 Name: %{SPECNAME}
-Version: 26.11.27
+Version: 26.12.2
 Release: 1%{?dist}.fmi
 License: FMI
 Group: SmartMet/Plugins
@@ -23,10 +23,10 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-macgyver-devel >= 26.11.26
-BuildRequires: smartmet-library-timeseries-devel >= 26.11.4
-BuildRequires: smartmet-library-spine-devel >= 26.11.26
-BuildRequires: smartmet-library-trax-devel >= 26.10.16
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
+BuildRequires: smartmet-library-spine-devel >= 26.12.2
+BuildRequires: smartmet-library-trax-devel >= 26.12.2
 BuildRequires: smartmet-library-grid-content-devel >= 26.10.16
 BuildRequires: smartmet-library-grid-files-devel >= 26.10.16
 BuildRequires: smartmet-engine-grid-devel >= 26.10.16
@@ -41,14 +41,14 @@ Requires: jsoncpp >= 1.8.4
 Requires: ctpp2 >= 2.8.8
 Requires: libconfig17 >= 1.7.3
 Requires: smartmet-library-grid-files >= 26.10.17
-Requires: smartmet-library-macgyver >= 26.11.26
-Requires: smartmet-library-timeseries >= 26.11.4
+Requires: smartmet-library-macgyver >= 26.12.2
+Requires: smartmet-library-timeseries >= 26.12.2
 Requires: smartmet-engine-grid >= 26.10.17
 Requires: smartmet-engine-querydata >= 26.11.5
 Requires: smartmet-engine-geonames >= 26.10.17
 Requires: smartmet-engine-contour >= 26.10.17
 Requires: smartmet-server >= 26.10.17
-Requires: smartmet-library-spine >= 26.11.26
+Requires: smartmet-library-spine >= 26.12.2
 Requires: %{smartmet_boost}-iostreams
 Requires: %{smartmet_boost}-system
 Requires: %{smartmet_boost}-thread
@@ -59,7 +59,7 @@ Obsoletes: smartmet-brainstorm-csection < 16.11.1
 Obsoletes: smartmet-brainstorm-csection-debuginfo < 16.11.1
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
-#TestRequires: smartmet-library-newbase-devel >= 26.10.16
+#TestRequires: smartmet-library-newbase-devel >= 26.12.2
 #TestRequires: smartmet-engine-contour >= 26.10.17
 #TestRequires: smartmet-engine-geonames >= 26.10.17
 #TestRequires: smartmet-engine-grid >= 26.10.17
@@ -94,6 +94,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/cross_section/*.c2t
 
 %changelog
+* Wed Dec  2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
+- The value of the zero isoline is output
+
 * Fri Nov 27 2026 Andris Pavēnis <andris.pavenis@fmi.fi> 26.11.27-1.fmi
 - Add cancelation check in possibly long operations
 
