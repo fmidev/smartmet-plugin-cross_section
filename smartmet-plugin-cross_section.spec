@@ -3,7 +3,7 @@
 Summary: SmartMet Cross-Section plugin
 Name: %{SPECNAME}
 Version: 26.12.4
-Release: 2%{?dist}.fmi
+Release: 3%{?dist}.fmi
 License: FMI
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-cross_section
@@ -101,8 +101,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/plugins/cross_section.so
 %defattr(0664,root,root,0775)
 %{_datadir}/smartmet/cross_section/*.c2t
+%dir %{_datadir}/smartmet/config-schema
+%{_datadir}/smartmet/config-schema/plugins.cross_section.json
 
 %changelog
+* Fri Dec 04 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-3.fmi
+- Added a schema of the configuration settings, installed as /usr/share/smartmet/config-schema/plugins.cross_section.json
+
 * Fri Dec 4 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-2.fmi
 - Rebuilt for the grid-content and grid engine ABI changes
 

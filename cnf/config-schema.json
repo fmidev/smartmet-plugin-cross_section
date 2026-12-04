@@ -1,0 +1,37 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "plugins.cross_section",
+  "package": "smartmet-plugin-cross_section",
+  "format": "libconfig",
+  "doc": "Cross section plugin: vertical cross sections of querydata or grid data rendered from JSON products.",
+  "root": {
+    "type": "group",
+    "settings": {
+      "root": {
+        "type": "string",
+        "mandatory": true,
+        "format": "path",
+        "pathBase": "absolute",
+        "doc": "Root directory of the product definitions: customers/<customer>/products and layers; used as given (a relative path is relative to the server's working directory)."
+      },
+      "url": { "type": "string", "default": "/csection", "doc": "URL of the plugin." },
+      "template": { "type": "string", "default": "svgjson", "doc": "Default output template name." },
+      "templatedir": {
+        "type": "string",
+        "default": "/usr/share/smartmet/cross_section",
+        "format": "path",
+        "pathBase": "absolute",
+        "doc": "Directory of the output templates (<name>.c2t)."
+      },
+      "customer": { "type": "string", "default": "fmi", "doc": "Default customer." },
+      "timezone": { "type": "string", "default": "UTC", "doc": "Default time zone." },
+      "maxtimes": {
+        "type": "int",
+        "default": 100,
+        "min": 0,
+        "since": "26.12.3",
+        "doc": "Maximum number of time steps in a request; requests for more are refused. 0 means unlimited."
+      }
+    }
+  }
+}

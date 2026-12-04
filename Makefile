@@ -80,6 +80,8 @@ install:
 	@list=`ls -1 tmpl/*.c2t`; \
 	echo $(INSTALL_DATA) $$list $(tmpldir)/; \
 	$(INSTALL_DATA) $$list $(tmpldir)/
+	@mkdir -p $(datadir)/smartmet/config-schema
+	$(INSTALL_DATA) cnf/config-schema.json $(datadir)/smartmet/config-schema/plugins.cross_section.json
 
 test:
 	cd test && make test
