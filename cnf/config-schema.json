@@ -24,7 +24,14 @@
         "doc": "Directory of the output templates (<name>.c2t)."
       },
       "customer": { "type": "string", "default": "fmi", "doc": "Default customer." },
-      "timezone": { "type": "string", "default": "UTC", "doc": "Default time zone." }
+      "timezone": { "type": "string", "default": "UTC", "doc": "Default time zone." },
+      "maxtimes": {
+        "type": "int",
+        "default": 100,
+        "min": 0,
+        "since": "26.12.3",
+        "doc": "Maximum number of time steps in a request; requests for more are refused. 0 means unlimited."
+      }
     }
   }
 }
