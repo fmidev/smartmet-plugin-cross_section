@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-cross_section
 Summary: SmartMet Cross-Section plugin
 Name: %{SPECNAME}
-Version: 26.12.11
+Version: 26.12.12
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -27,9 +27,9 @@ BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
 BuildRequires: smartmet-library-timeseries-devel >= 26.12.3
 BuildRequires: smartmet-library-spine-devel >= 26.12.3
 BuildRequires: smartmet-library-trax-devel >= 26.12.3
-BuildRequires: smartmet-library-grid-content-devel >= 26.12.4-3
-BuildRequires: smartmet-library-grid-files-devel >= 26.12.4
-BuildRequires: smartmet-engine-grid-devel >= 26.12.4-2
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.12
+BuildRequires: smartmet-library-grid-files-devel >= 26.12.12
+BuildRequires: smartmet-engine-grid-devel >= 26.12.12
 BuildRequires: smartmet-engine-querydata-devel >= 26.12.3
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-contour-devel >= 26.12.3-2
@@ -40,10 +40,10 @@ BuildRequires: zlib-devel
 Requires: jsoncpp >= 1.8.4
 Requires: ctpp2 >= 2.8.8
 Requires: libconfig17 >= 1.7.3
-Requires: smartmet-library-grid-files >= 26.12.4
+Requires: smartmet-library-grid-files >= 26.12.12
 Requires: smartmet-library-macgyver >= 26.12.3
 Requires: smartmet-library-timeseries >= 26.12.3
-Requires: smartmet-engine-grid >= 26.12.4-2
+Requires: smartmet-engine-grid >= 26.12.12
 Requires: smartmet-engine-querydata >= 26.12.3
 Requires: smartmet-engine-geonames >= 26.12.3-2
 Requires: smartmet-engine-contour >= 26.12.3-2
@@ -68,10 +68,10 @@ Obsoletes: smartmet-brainstorm-csection-debuginfo < 16.11.1
 #TestRequires: make
 #TestRequires: valkey
 #TestRequires: smartmet-library-grid-files-test >= 26.12.3
-#TestRequires: smartmet-library-grid-content >= 26.12.4-3
+#TestRequires: smartmet-library-grid-content >= 26.12.12
 #TestRequires: smartmet-engine-contour >= 26.12.3-2
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
-#TestRequires: smartmet-engine-grid >= 26.12.4-2
+#TestRequires: smartmet-engine-grid >= 26.12.12
 #TestRequires: smartmet-engine-querydata >= 26.12.3
 #TestRequires: smartmet-test-data >= 26.8.26
 #TestRequires: smartmet-test-db
@@ -105,6 +105,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/config-schema/plugins.cross_section.json
 
 %changelog
+* Sat Dec 12 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.12-1.fmi
+- Rebuilt against grid-files 26.12.12 (ABI change)
+
 * Fri Dec 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.11-1.fmi
 - Removed redundant destructor declarations
 
